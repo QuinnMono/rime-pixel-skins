@@ -1,0 +1,87 @@
+# Squirrel (macOS) pixel skins - install as ~/Library/Rime/squirrel.custom.yaml
+# then choose 'Deploy' from the Squirrel menu.
+#
+# Colours are Squirrel's 0xAABBGG RR (abgr) format.
+# font_face lists fallbacks: Squirrel splits names on the last '-',
+# so the plain family name and the full name are both listed.
+
+patch:
+  style/color_scheme: tokyo_night_pixel
+  style/color_scheme_dark: tokyo_night_pixel
+
+  style/candidate_list_layout: linear
+  style/text_orientation: horizontal
+  style/inline_preedit: true
+
+  style/corner_radius: 0
+  style/hilited_corner_radius: 0
+  style/border_height: 2
+  style/border_width: 2
+  style/line_spacing: 0
+  style/spacing: 8
+  style/shadow_size: 0
+
+  style/font_face: "Fusion Pixel Proportional Zh-hans, Fusion Pixel, PingFang SC"
+  style/font_point: 12
+  style/label_font_face: "Fusion Pixel Proportional Zh-hans, Fusion Pixel, PingFang SC"
+  style/label_font_point: 12
+  style/comment_font_face: "Fusion Pixel Proportional Zh-hans, Fusion Pixel, PingFang SC"
+  style/comment_font_point: 12
+
+  style/candidate_format: "0[label] [candidate] [comment]"
+
+  preset_color_schemes/+:
+    tokyo_night_pixel:
+      name: "Tokyo Night Pixel"
+      author: "QuinnMono"
+      color_space: srgb
+      back_color: 0xff1e1616
+      border_color: 0xfff7a27a
+      text_color: 0xffffcf7d
+      hilited_text_color: 0xffffcf7d
+      hilited_back_color: 0xff1e1616
+      candidate_back_color: 0xff1e1616
+      candidate_text_color: 0xfff5cac0
+      label_color: 0xff649eff
+      comment_text_color: 0xff895f56
+      hilited_candidate_back_color: 0xfff7a27a
+      hilited_candidate_text_color: 0xff1e1616
+      hilited_candidate_label_color: 0xff1e1616
+      hilited_comment_text_color: 0xff3b2824
+
+    tokyo_night_pixel_day:
+      name: "Tokyo Night Pixel Day"
+      author: "QuinnMono"
+      color_space: srgb
+      back_color: 0xffe7e2e1
+      border_color: 0xffe97d2e
+      text_color: 0xff977100
+      hilited_text_color: 0xffe7e2e1
+      hilited_back_color: 0xffbf6037
+      candidate_back_color: 0xffe7e2e1
+      candidate_text_color: 0xffbf6037
+      label_color: 0xff005cb1
+      comment_text_color: 0xffb58c84
+      hilited_candidate_back_color: 0xffbf6037
+      hilited_candidate_text_color: 0xffe7e2e1
+      hilited_candidate_label_color: 0xffe7e2e1
+      hilited_comment_text_color: 0xffe3c1b7
+
+    gameboy_dmg:
+      name: "Game Boy DMG"
+      author: "QuinnMono"
+      color_space: srgb
+      back_color: 0xff0fbc9b
+      border_color: 0xff0f380f
+      text_color: 0xff0f380f
+      hilited_text_color: 0xff0fbc9b
+      hilited_back_color: 0xff0f380f
+      candidate_back_color: 0xff0fbc9b
+      candidate_text_color: 0xff0f380f
+      label_color: 0xff306230
+      comment_text_color: 0xff306230
+      hilited_candidate_back_color: 0xff0f380f
+      hilited_candidate_text_color: 0xff0fbc9b
+      hilited_candidate_label_color: 0xff0fac8b
+      hilited_comment_text_color: 0xff0fac8b
+
