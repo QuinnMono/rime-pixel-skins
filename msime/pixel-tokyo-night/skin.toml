@@ -1,0 +1,104 @@
+# Tokyo Night Pixel — Metasequoia IME (MSIME / 水杉输入法) skin
+# Port of the Weasel / Squirrel / fcitx5 "Tokyo Night Pixel" scheme.
+#
+# Flat colours only: square corners, a 2 px neon frame, a solid block
+# highlight and orange candidate numbers. Dark theme = Tokyo Night,
+# light theme = Tokyo Night Day.
+#
+# Install: copy this folder into
+#   %LOCALAPPDATA%\metasequoiaime\skins\
+# then Settings -> 皮肤 (Skin) -> 刷新皮肤 (Refresh) and pick "Tokyo Night Pixel".
+# Needs the Fusion Pixel font installed:
+#   fonts/FusionPixel-12px-Proportional-zh_hans.ttf
+
+schema_version = 1
+id = "pixel-tokyo-night"
+name = "Tokyo Night Pixel"
+version = "1.0.0"
+author = "QuinnMono"
+description = "Flat pixel look: square corners, 2 px neon-blue frame, solid block highlight, orange numbers. Dark = Tokyo Night, light = Tokyo Night Day."
+base = "fluent"
+
+[supports]
+layouts = ["horizontal", "vertical"]
+themes = ["dark", "light"]
+
+[candidate_window]
+min_width_dip = 0
+corner_radius_dip = 0
+border_width_dip = 2
+item_corner_radius_dip = 0
+shadow = "none"
+font_family = "Fusion Pixel Proportional Zh-hans"
+page_arrows = true
+
+# -------------------------------------------------------------- dark
+[candidate.dark]
+accent = "#7aa2f7"
+selected = "#7aa2f7"
+hover = "rgba(122, 162, 247, 0.16)"
+surface = "#16161e"
+border = "#7aa2f7"
+text = "#c0caf5"
+number = "#ff9e64"
+translation = "#565f89"
+preedit_text = "#7dcfff"
+preedit_caret = "#7dcfff"
+preedit_divider = "#24283b"
+selected_text = "#16161e"
+selected_number = "#16161e"
+selected_translation = "#24283b"
+show_selected_bar = false
+
+[candidate.dark.menu]
+background = "#16161e"
+border = "#7aa2f7"
+text = "#c0caf5"
+hover = "#24283b"
+
+# -------------------------------------------------------------- light
+[candidate.light]
+accent = "#2e7de9"
+selected = "#3760bf"
+hover = "rgba(55, 96, 191, 0.10)"
+surface = "#e1e2e7"
+border = "#2e7de9"
+text = "#3760bf"
+number = "#b15c00"
+translation = "#848cb5"
+preedit_text = "#007197"
+preedit_caret = "#2e7de9"
+preedit_divider = "#b7c1e3"
+selected_text = "#e1e2e7"
+selected_number = "#e1e2e7"
+selected_translation = "#b7c1e3"
+show_selected_bar = false
+
+[candidate.light.menu]
+background = "#e1e2e7"
+border = "#2e7de9"
+text = "#3760bf"
+hover = "rgba(55, 96, 191, 0.12)"
+
+# -------------------------------------------------------------- toolbar
+[toolbar]
+corner_radius_dip = 0
+
+[toolbar.dark]
+background = "#16161e"
+border = "#7aa2f7"
+handle = "#7aa2f7"
+divider = "#3b4261"
+icon = "#c0caf5"
+hover = "#24283b"
+
+[toolbar.light]
+background = "#e1e2e7"
+border = "#2e7de9"
+handle = "#2e7de9"
+divider = "#b7c1e3"
+icon = "#3760bf"
+hover = "rgba(55, 96, 191, 0.12)"
+
+[license]
+code = "MIT"
