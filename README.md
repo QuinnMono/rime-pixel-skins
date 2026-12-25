@@ -1,6 +1,6 @@
 # rime pixel skins
 
-Pixel look for Rime on Windows, macOS and Linux. Three colour schemes, one layout.
+Pixel look for Rime on Windows, macOS and Linux — and a port for **Metasequoia IME (水杉输入法)**. Three colour schemes, one layout.
 
 - **Tokyo Night Pixel** — the dark one (neon blue frame + block)
 - **Tokyo Night Pixel Day** — same layout, light palette
@@ -17,6 +17,8 @@ Pixel look for Rime on Windows, macOS and Linux. Three colour schemes, one layou
 | `fcitx5/themes/pixel-tokyo-night/` | `~/.local/share/fcitx5/themes/` |
 | `fcitx5/themes/pixel-tokyo-night-day/` | same |
 | `fcitx5/themes/pixel-gameboy/` | same |
+| `msime/pixel-tokyo-night/` | `%LOCALAPPDATA%\metasequoiaime\skins\` |
+| `msime/pixel-gameboy/` | same |
 | `fonts/FusionPixel-12px-Proportional-zh_hans.ttf` | install as a system font |
 
 ## Font first
@@ -72,6 +74,29 @@ fcitx5 takes its font from classicui.conf, not from the theme, hence the `Font=`
 line above. Swap the Theme value for `pixel-tokyo-night-day` or `pixel-gameboy`
 to change the look.
 
+## Metasequoia IME (水杉输入法)
+
+A port of the same look to the skin format of [水杉输入法](https://msime.app/):
+`skin.toml` files with flat colours, a 2 DIP frame, a solid block highlight
+and the pixel font. Both skins support horizontal and vertical layouts and
+carry a dark and a light theme:
+
+| skin | dark | light |
+| --- | --- | --- |
+| `pixel-tokyo-night` | Tokyo Night Pixel | Tokyo Night Pixel Day |
+| `pixel-gameboy` | the four DMG greens inverted | classic Game Boy DMG |
+
+1. Install Fusion Pixel first (see above).
+2. Copy `msime/pixel-tokyo-night/` and/or `msime/pixel-gameboy/` into
+   `%LOCALAPPDATA%\metasequoiaime\skins\` (each folder name is the skin id).
+3. 设置 → 皮肤 → 刷新皮肤, then pick **Tokyo Night Pixel** or **Game Boy DMG**.
+
+The skin sets `font_family = "Fusion Pixel Proportional Zh-hans"` and
+`page_arrows = true` for the Direct2D candidate window on Windows. The other
+platforms load the same pack with the same colours; geometry keys such as
+`font_family`, `border_width_dip` and `shadow` are read and validated but only
+drawn on Windows.
+
 ## Notes
 
 - Weasel/Squirrel colour values are `0xAARRGGBB` (Weasel, `color_format: argb`)
@@ -82,6 +107,8 @@ to change the look.
 - Screenshots are real Weasel 0.18.0 captures at 125% scaling, typed `xiangsu`.
 - fcitx5 has no text smoothing switch, so the pixel font there is a bit softer
   than on the other two.
+- The 水杉 port keeps the same palette values as the Rime schemes. 水杉 numbers
+  candidates itself, so the `01`–`05` style from Weasel does not carry over.
 
 ## Credits
 
