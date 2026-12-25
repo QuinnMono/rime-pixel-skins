@@ -1,0 +1,103 @@
+# Game Boy DMG — Metasequoia IME (MSIME / 水杉输入法) skin
+# Port of the Weasel / Squirrel / fcitx5 "Game Boy DMG" scheme: the four
+# classic LCD greens, square corners, a solid inverted block highlight.
+# Light theme = the classic pale LCD; dark theme = the same four shades
+# inverted, a dark LCD with light ink.
+#
+# Install: copy this folder into
+#   %LOCALAPPDATA%\metasequoiaime\skins\
+# then Settings -> 皮肤 (Skin) -> 刷新皮肤 (Refresh) and pick "Game Boy DMG".
+# Needs the Fusion Pixel font installed:
+#   fonts/FusionPixel-12px-Proportional-zh_hans.ttf
+
+schema_version = 1
+id = "pixel-gameboy"
+name = "Game Boy DMG"
+version = "1.0.0"
+author = "QuinnMono"
+description = "Four-shade green LCD, square corners, solid inverted highlight block. Light = classic DMG, dark = the same greens inverted."
+base = "fluent"
+
+[supports]
+layouts = ["horizontal", "vertical"]
+themes = ["dark", "light"]
+
+[candidate_window]
+min_width_dip = 0
+corner_radius_dip = 0
+border_width_dip = 2
+item_corner_radius_dip = 0
+shadow = "none"
+font_family = "Fusion Pixel Proportional Zh-hans"
+page_arrows = true
+
+# -------------------------------------------------------------- dark (inverted LCD)
+[candidate.dark]
+accent = "#9bbc0f"
+selected = "#9bbc0f"
+hover = "rgba(155, 188, 15, 0.16)"
+surface = "#0f380f"
+border = "#9bbc0f"
+text = "#9bbc0f"
+number = "#8bac0f"
+translation = "#8bac0f"
+preedit_text = "#8bac0f"
+preedit_caret = "#9bbc0f"
+preedit_divider = "#306230"
+selected_text = "#0f380f"
+selected_number = "#306230"
+selected_translation = "#306230"
+show_selected_bar = false
+
+[candidate.dark.menu]
+background = "#0f380f"
+border = "#9bbc0f"
+text = "#9bbc0f"
+hover = "#306230"
+
+# -------------------------------------------------------------- light (classic DMG)
+[candidate.light]
+accent = "#0f380f"
+selected = "#0f380f"
+hover = "rgba(15, 56, 15, 0.12)"
+surface = "#9bbc0f"
+border = "#0f380f"
+text = "#0f380f"
+number = "#306230"
+translation = "#306230"
+preedit_text = "#0f380f"
+preedit_caret = "#0f380f"
+preedit_divider = "#306230"
+selected_text = "#9bbc0f"
+selected_number = "#8bac0f"
+selected_translation = "#8bac0f"
+show_selected_bar = false
+
+[candidate.light.menu]
+background = "#9bbc0f"
+border = "#0f380f"
+text = "#0f380f"
+hover = "#8bac0f"
+
+# -------------------------------------------------------------- toolbar
+[toolbar]
+corner_radius_dip = 0
+
+[toolbar.dark]
+background = "#0f380f"
+border = "#9bbc0f"
+handle = "#9bbc0f"
+divider = "#306230"
+icon = "#9bbc0f"
+hover = "rgba(155, 188, 15, 0.16)"
+
+[toolbar.light]
+background = "#9bbc0f"
+border = "#0f380f"
+handle = "#0f380f"
+divider = "#306230"
+icon = "#0f380f"
+hover = "rgba(15, 56, 15, 0.12)"
+
+[license]
+code = "MIT"
