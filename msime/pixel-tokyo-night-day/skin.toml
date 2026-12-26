@@ -1,0 +1,183 @@
+# Tokyo Night Pixel Day — Metasequoia IME (MSIME / 水杉输入法) skin
+# Port of the Weasel / Squirrel / fcitx5 "Tokyo Night Pixel Day" scheme:
+# the same flat pixel skeleton on the Tokyo Night Day palette (paper bg,
+# indigo block, muted slate numbers) with a pixel toolbar built from images.
+# The palette is the same in dark and light mode, so the look never changes
+# with the OS theme.
+#
+# Install: copy this folder into
+#   %LOCALAPPDATA%\metasequoiaime\skins\
+# then Settings -> 皮肤 (Skin) -> 刷新皮肤 (Refresh) and pick "Tokyo Night Pixel Day".
+# Needs the Fusion Pixel font installed:
+#   fonts/FusionPixel-12px-Proportional-zh_hans.ttf
+
+schema_version = 1
+id = "pixel-tokyo-night-day"
+name = "Tokyo Night Pixel Day"
+version = "1.5.0"
+author = "QuinnMono"
+description = "Tokyo Night Day: clean paper background, indigo block highlight, muted slate numbers, square corners, bold pixel-art toolbar. Same palette in dark and light."
+base = "fluent"
+
+[supports]
+layouts = ["horizontal", "vertical"]
+themes = ["dark", "light"]
+
+[candidate_window]
+min_width_dip = 0
+corner_radius_dip = 0
+border_width_dip = 2
+item_corner_radius_dip = 0
+shadow = "none"
+# Family name as registered by the font (name ID 1).  Note:
+# candidate font/size are governed by config.toml [appearance]
+# font/english_font/font_size in current 水杉 builds; this key
+# is kept for builds that honour a per-skin family.
+font_family = "Fusion Pixel"
+# Built-in page arrows are vector glyphs whose colour the skin cannot
+# control (they rendered orange in one skin, near-invisible in
+# another), so they are off; paging is by keyboard.
+page_arrows = false
+fit_content = true
+# Geometry (keys as in the built-in fluent base, v1.5.0):
+# roomier padding/gaps, smaller raised numbers so the
+# candidate text carries the hierarchy.
+padding = 6
+item_gap = 4
+item_extra_height = 4
+number_inset = 6
+item_padding_right = 6
+number_scale = 0.75
+number_gap = 2
+
+[candidate.dark]
+accent = "#3760bf"
+selected = "#2e4f9e"
+hover = "rgba(55, 96, 191, 0.16)"
+surface = "#f2f3f8"
+border = "#3451a8"
+text = "#1f3366"
+number = "#6d7aa8"
+translation = "#7c87b2"
+translation_pos = "#7c87b2"
+translation_separator = "#7c87b2"
+preedit_text = "#14708c"
+preedit_caret = "#3760bf"
+preedit_divider = "#c6cee6"
+preedit_background = "#e3e8f6"
+selected_text = "#ffffff"
+selected_number = "#c3cfee"
+selected_translation = "#aebadd"
+selected_translation_pos = "#aebadd"
+selected_translation_separator = "#aebadd"
+show_selected_bar = false
+
+[candidate.dark.menu]
+background = "#f2f3f8"
+border = "#3451a8"
+text = "#1f3366"
+hover = "rgba(55, 96, 191, 0.16)"
+
+[candidate.light]
+accent = "#3760bf"
+selected = "#2e4f9e"
+hover = "rgba(55, 96, 191, 0.16)"
+surface = "#f2f3f8"
+border = "#3451a8"
+text = "#1f3366"
+number = "#6d7aa8"
+translation = "#7c87b2"
+translation_pos = "#7c87b2"
+translation_separator = "#7c87b2"
+preedit_text = "#14708c"
+preedit_caret = "#3760bf"
+preedit_divider = "#c6cee6"
+preedit_background = "#e3e8f6"
+selected_text = "#ffffff"
+selected_number = "#c3cfee"
+selected_translation = "#aebadd"
+selected_translation_pos = "#aebadd"
+selected_translation_separator = "#aebadd"
+show_selected_bar = false
+
+[candidate.light.menu]
+background = "#f2f3f8"
+border = "#3451a8"
+text = "#1f3366"
+hover = "rgba(55, 96, 191, 0.16)"
+
+# --------------------------------------------------------------- toolbar
+# mode = "image": the whole floating toolbar is drawn from pixel-art images
+# so the icons stay on the pixel grid (the built-in vector icons do not).
+# The background image is sized for all eight buttons
+# (14 + 8*28 + 7*2 = 252 DIP, 8 DIP right margin) and carries no
+# baked-in group divider; the right tail carries a sparkle motif
+# that buttons 7-8 cover when enabled.  v1.3.0 sized it for six
+# buttons and buttons 7-8 rendered outside the frame (real check).
+[toolbar]
+mode = "image"
+image = "assets/toolbar.png"
+image_width_dip = 260
+image_height_dip = 40
+icon_corner_radius_dip = 0
+
+
+[toolbar.dark]
+background = "#f2f3f8"
+border = "#3451a8"
+handle = "#3760bf"
+divider = "#c6cee6"
+icon = "#1f3366"
+hover = "rgba(55, 96, 191, 0.16)"
+
+[toolbar.light]
+background = "#f2f3f8"
+border = "#3451a8"
+handle = "#3760bf"
+divider = "#c6cee6"
+icon = "#1f3366"
+hover = "rgba(55, 96, 191, 0.16)"
+
+[toolbar.button_defaults]
+width_dip = 28
+height_dip = 28
+
+[toolbar.button_flow]
+x_dip = 14
+y_dip = 6
+direction = "horizontal"
+gap_dip = 2
+
+[toolbar.buttons.status.images]
+cn = "assets/status-cn.png"
+en = "assets/status-en.png"
+ja = "assets/status-ja.png"
+caps = "assets/status-caps.png"
+en-candidate = "assets/status-en-candidate.png"
+
+[toolbar.buttons.fullwidth.images]
+full = "assets/fullwidth-full.png"
+half = "assets/fullwidth-half.png"
+
+[toolbar.buttons.punctuation.images]
+cn = "assets/punctuation-cn.png"
+en = "assets/punctuation-en.png"
+
+[toolbar.buttons.character_set.images]
+simplified = "assets/charset-simplified.png"
+traditional = "assets/charset-traditional.png"
+
+[toolbar.buttons.emoji]
+image = "assets/emoji.png"
+
+[toolbar.buttons.screen_keyboard]
+image = "assets/screen-keyboard.png"
+
+[toolbar.buttons.handwriting]
+image = "assets/handwriting.png"
+
+[toolbar.buttons.settings]
+image = "assets/settings.png"
+
+[license]
+code = "MIT"
