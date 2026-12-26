@@ -1,7 +1,7 @@
 # Tokyo Night Pixel — Metasequoia IME (MSIME / 水杉输入法) skin
 # Port of the Weasel / Squirrel / fcitx5 "Tokyo Night Pixel" scheme.
 # Flat colours only: square corners, a 2 DIP neon frame, a solid block
-# highlight, orange candidate numbers and a pixel toolbar built from images.
+# highlight, muted slate candidate numbers and a pixel toolbar built from images.
 # The palette is the same in dark and light mode, so the look never changes
 # with the OS theme.
 #
@@ -14,9 +14,9 @@
 schema_version = 1
 id = "pixel-tokyo-night"
 name = "Tokyo Night Pixel"
-version = "1.2.0"
+version = "1.5.0"
 author = "QuinnMono"
-description = "Tokyo Night: square corners, 2 DIP neon-blue frame, solid block highlight, orange numbers, pixel-art toolbar. Same palette in dark and light."
+description = "Tokyo Night: square corners, 2 DIP neon-blue frame, solid block highlight, muted slate numbers, bold pixel-art toolbar. Same palette in dark and light."
 base = "fluent"
 
 [supports]
@@ -29,79 +29,120 @@ corner_radius_dip = 0
 border_width_dip = 2
 item_corner_radius_dip = 0
 shadow = "none"
-font_family = "Fusion Pixel Proportional Zh-hans"
-page_arrows = true
+# Family name as registered by the font (name ID 1).  Note:
+# candidate font/size are governed by config.toml [appearance]
+# font/english_font/font_size in current 水杉 builds; this key
+# is kept for builds that honour a per-skin family.
+font_family = "Fusion Pixel"
+# Built-in page arrows are vector glyphs whose colour the skin cannot
+# control (they rendered orange in one skin, near-invisible in
+# another), so they are off; paging is by keyboard.
+page_arrows = false
+fit_content = true
+# Geometry (keys as in the built-in fluent base, v1.5.0):
+# roomier padding/gaps, smaller raised numbers so the
+# candidate text carries the hierarchy.
+padding = 6
+item_gap = 4
+item_extra_height = 4
+number_inset = 6
+item_padding_right = 6
+number_scale = 0.75
+number_gap = 2
 
 [candidate.dark]
 accent = "#7aa2f7"
 selected = "#7aa2f7"
-hover = "rgba(122, 162, 247, 0.16)"
-surface = "#16161e"
+hover = "rgba(122, 162, 247, 0.18)"
+surface = "#1a1b26"
 border = "#7aa2f7"
 text = "#c0caf5"
-number = "#ff9e64"
-translation = "#565f89"
+number = "#6b76a8"
+translation = "#5d678f"
+translation_pos = "#5d678f"
+translation_separator = "#5d678f"
 preedit_text = "#7dcfff"
 preedit_caret = "#7dcfff"
-preedit_divider = "#24283b"
+preedit_divider = "#3b4261"
+preedit_background = "#24283b"
 selected_text = "#16161e"
-selected_number = "#16161e"
-selected_translation = "#24283b"
+selected_number = "#39466e"
+selected_translation = "#3f4c76"
+selected_translation_pos = "#3f4c76"
+selected_translation_separator = "#3f4c76"
 show_selected_bar = false
 
 [candidate.dark.menu]
-background = "#16161e"
+background = "#1a1b26"
 border = "#7aa2f7"
 text = "#c0caf5"
-hover = "#24283b"
+hover = "rgba(122, 162, 247, 0.18)"
 
 [candidate.light]
 accent = "#7aa2f7"
 selected = "#7aa2f7"
-hover = "rgba(122, 162, 247, 0.16)"
-surface = "#16161e"
+hover = "rgba(122, 162, 247, 0.18)"
+surface = "#1a1b26"
 border = "#7aa2f7"
 text = "#c0caf5"
-number = "#ff9e64"
-translation = "#565f89"
+number = "#6b76a8"
+translation = "#5d678f"
+translation_pos = "#5d678f"
+translation_separator = "#5d678f"
 preedit_text = "#7dcfff"
 preedit_caret = "#7dcfff"
-preedit_divider = "#24283b"
+preedit_divider = "#3b4261"
+preedit_background = "#24283b"
 selected_text = "#16161e"
-selected_number = "#16161e"
-selected_translation = "#24283b"
+selected_number = "#39466e"
+selected_translation = "#3f4c76"
+selected_translation_pos = "#3f4c76"
+selected_translation_separator = "#3f4c76"
 show_selected_bar = false
 
 [candidate.light.menu]
-background = "#16161e"
+background = "#1a1b26"
 border = "#7aa2f7"
 text = "#c0caf5"
-hover = "#24283b"
+hover = "rgba(122, 162, 247, 0.18)"
 
 # --------------------------------------------------------------- toolbar
 # mode = "image": the whole floating toolbar is drawn from pixel-art images
 # so the icons stay on the pixel grid (the built-in vector icons do not).
+# The background image is sized for all eight buttons
+# (14 + 8*28 + 7*2 = 252 DIP, 8 DIP right margin) and carries no
+# baked-in group divider; the right tail carries a sparkle motif
+# that buttons 7-8 cover when enabled.  v1.3.0 sized it for six
+# buttons and buttons 7-8 rendered outside the frame (real check).
 [toolbar]
 mode = "image"
 image = "assets/toolbar.png"
-image_width_dip = 200
+image_width_dip = 260
 image_height_dip = 40
 icon_corner_radius_dip = 0
 
 [toolbar.dark]
+background = "#1a1b26"
+border = "#7aa2f7"
+handle = "#7aa2f7"
+divider = "#3b4261"
 icon = "#c0caf5"
-hover = "rgba(122, 162, 247, 0.16)"
+hover = "rgba(122, 162, 247, 0.18)"
 
 [toolbar.light]
+background = "#1a1b26"
+border = "#7aa2f7"
+handle = "#7aa2f7"
+divider = "#3b4261"
 icon = "#c0caf5"
-hover = "rgba(122, 162, 247, 0.16)"
+hover = "rgba(122, 162, 247, 0.18)"
 
 [toolbar.button_defaults]
 width_dip = 28
 height_dip = 28
 
 [toolbar.button_flow]
-x_dip = 10
+x_dip = 14
 y_dip = 6
 direction = "horizontal"
 gap_dip = 2
